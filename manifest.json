@@ -1,0 +1,70 @@
+{
+  "id": "shatably-expense-tracker",
+  "name": "شطبلي — إدارة مصروفات التشطيب",
+  "short_name": "شطبلي",
+  "description": "تطبيق يعمل بدون إنترنت لتسجيل دفعات ميزانية التشطيب ومصروفات الخامات والمصنعية ومتابعة المتبقي أولاً بأول.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#101A31",
+  "theme_color": "#141F3A",
+  "categories": [
+    "finance",
+    "productivity",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "تسجيل مصروف جديد",
+      "short_name": "مصروف جديد",
+      "description": "يفتح التطبيق مباشرة على نموذج تسجيل المصروف",
+      "url": "./?action=add",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

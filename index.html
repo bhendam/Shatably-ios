@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark light">
+
+<!-- سياسة أمان المحتوى: تمنع تنفيذ أي سكربت خارجي أو مضمّن.
+     GitHub Pages لا يسمح بإرسال ترويسات، فنضعها كوسم meta. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>شطبلي — حساب مصروفات التشطيب</title>
+<meta name="description" content="تطبيق يعمل بدون إنترنت لتسجيل دفعات ميزانية التشطيب ومصروفات الخامات والمصنعية ومتابعة المتبقي.">
+
+<!-- ألوان شريط النظام حسب الثيم -->
+<meta name="theme-color" content="#141F3A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3F5FA" media="(prefers-color-scheme: light)">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- ===================== دعم آيفون / آيباد (iOS) =====================
+     • apple-mobile-web-app-capable: بدونه بيفضل شريط سفاري ظاهر بعد التثبيت.
+     • status-bar-style=default: يخلي iOS يلوّن شريط الحالة من theme-color
+       ويختار لون النص تلقائياً، فيشتغل صح مع الوضع الداكن والفاتح.
+       (black-translucent كان هيخلي نص الشريط أبيض دائماً = غير مقروء في الوضع الفاتح)
+     • apple-mobile-web-app-title: الاسم تحت الأيقونة على الشاشة الرئيسية.
+     • apple-touch-icon: iOS بيتجاهل أيقونات manifest في نسخ كتير، فلازم تكون هنا. -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="شطبلي">
+<meta name="format-detection" content="telephone=no">
+
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="./icons/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="./icons/apple-touch-icon-152.png">
+
+<!-- كل المسارات نسبية حتى يعمل التطبيق داخل مجلد فرعي على GitHub Pages -->
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192">
+
+<!-- شاشات الإقلاع على iOS: من غيرها بتظهر شاشة بيضا وامضة عند فتح التطبيق.
+     iOS بيطابق المقاس بالضبط، فأي جهاز مش موجود هنا هيقع على السلوك الافتراضي. -->
+<link rel="apple-touch-startup-image" href="./icons/splash-1320x2868.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1284x2778.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1206x2622.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1125x2436.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1242x2688.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-828x1792.png"  media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-1080x2340.png" media="(device-width:360px) and (device-height:780px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-750x1334.png"  media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="./icons/splash-640x1136.png"  media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+
+<!-- الخطوط: تحسين اختياري فقط. التطبيق يعمل كاملاً بخطوط النظام لو لا يوجد إنترنت.
+     ملاحظة: كان هنا onload مضمّن، وسياسة CSP (script-src 'self') بتمنع تنفيذه،
+     فالخطوط كانت بتفضل media="print" ومش بتتطبّق أبداً. البديل: app.js يبدّلها. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" data-font-swap href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" media="print">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap"></noscript>
+
+<link rel="stylesheet" href="./style.css">
+
+<!-- شبكة أمان: مقاسات الأيقونات فقط، عشان لو ملف الأنماط ما اتحمّلش
+     ما تتفككش الواجهة (SVG بدون مقاس بيرسم 300×150 افتراضياً) -->
+<style>
+  .sprite { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9;
+        stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ic-sm { width: 17px; height: 17px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">تخطّي إلى المحتوى</a>
+
+<!-- ======================= مكتبة الأيقونات (SVG مدمجة، بدون إنترنت) ======================= -->
+<svg class="sprite" aria-hidden="true" focusable="false"
+     xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.7 12 3l9 6.7V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.2 21v-8h5.6v8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H18a1 1 0 0 1 1 1v1.5"/><path d="M3 7.5V18a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-3"/><path d="M20 9.5v3.5h-3.2a1.75 1.75 0 0 1 0-3.5z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12.5 20H21"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.5 18.5 3 20l1.5-4.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3.5 6h17M9 6V4h6v2M18.5 6l-1 13.2a1.8 1.8 0 0 1-1.8 1.8H8.3a1.8 1.8 0 0 1-1.8-1.8L5.5 6M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.9A9 9 0 1 1 11.1 3a7 7 0 0 0 9.9 9.9z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20.5h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 13.5l5-5 5 5M4 3.5h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 9v4.5M12 17.2h.01"/><path d="M10.3 4 2.3 18a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3L13.7 4a2 2 0 0 0-3.4 0z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3.5 7.5v5h5"/><path d="M4.2 12.5a8 8 0 1 0 2.1-5.6L3.5 9.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8.2 12 3.4 3 8.2v7.6l9 4.8 9-4.8z"/><path d="M3 8.2l9 4.8 9-4.8M12 13v7.6"/></symbol>
+    <symbol id="i-labor" viewBox="0 0 24 24"><path d="M12 3.2a5 5 0 0 0-5 5V11h10V8.2a5 5 0 0 0-5-5z"/><path d="M4 14.5h16a1 1 0 0 1 1 1v2.2H3v-2.2a1 1 0 0 1 1-1zM12 3.2V11"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.5 12.9 12.9 20.5a2 2 0 0 1-2.8 0L3.5 13.9V3.5h10.4l6.6 6.6a2 2 0 0 1 0 2.8z"/><path d="M7.8 7.8h.01"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M3.5 9.5h17M7.5 3.5v3M16.5 3.5v3"/><rect x="3.5" y="5.5" width="17" height="15" rx="2.5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20.5V13M9.3 20.5V7.5M14.7 20.5v-9M20 20.5v-15"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 11a8.5 8.5 0 0 0-14.6-4.6L3.5 8.7"/><path d="M3.5 4.5v4.2h4.2"/><path d="M3.5 13a8.5 8.5 0 0 0 14.6 4.6l2.4-2.3"/><path d="M20.5 19.5v-4.2h-4.2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v13M8 6.5 12 3l4 3.5"/><path d="M6 12H4.5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h15a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1H18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.4 3.1 8.2 7.5 9.4 4.4-1.2 7.5-5 7.5-9.4V6z"/><path d="M9 12.2l2.2 2.2 4-4.2"/></symbol>
+
+    <!-- أيقونات البنود: الهوية الأساسية للبند، واللون يدعمها ولا يحل محلها -->
+    <symbol id="c-pipe" viewBox="0 0 24 24"><path d="M12 3.2c3.6 4.2 5.6 6.9 5.6 9.4a5.6 5.6 0 0 1-11.2 0c0-2.5 2-5.2 5.6-9.4z"/><path d="M9.4 13.6a2.6 2.6 0 0 0 2.6 2.6"/></symbol>
+    <symbol id="c-bolt" viewBox="0 0 24 24"><path d="M13.2 2.5 4.6 13.9h6.3l-1 7.6 8.5-11.4h-6.2z"/></symbol>
+    <symbol id="c-roller" viewBox="0 0 24 24"><rect x="3.2" y="4" width="11.5" height="5.4" rx="1.3"/><path d="M14.7 6.7h4a1.6 1.6 0 0 1 1.6 1.6v2.6a1.6 1.6 0 0 1-1.6 1.6h-6.4a1.6 1.6 0 0 0-1.6 1.6v1.1"/><rect x="9.5" y="15.2" width="3.2" height="6.3" rx="1"/></symbol>
+    <symbol id="c-tiles" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="7.4" height="7.4" rx="1.2"/><rect x="13.4" y="3.2" width="7.4" height="7.4" rx="1.2"/><rect x="3.2" y="13.4" width="7.4" height="7.4" rx="1.2"/><rect x="13.4" y="13.4" width="7.4" height="7.4" rx="1.2"/></symbol>
+    <symbol id="c-brick" viewBox="0 0 24 24"><rect x="2.8" y="4.5" width="18.4" height="15" rx="1.4"/><path d="M2.8 9.5h18.4M2.8 14.5h18.4M9 4.5v5M15 9.5v5M9 14.5v5"/></symbol>
+    <symbol id="c-door" viewBox="0 0 24 24"><path d="M5.5 21V4.4a1.4 1.4 0 0 1 1.4-1.4h10.2a1.4 1.4 0 0 1 1.4 1.4V21"/><path d="M3.5 21h17M15 12.2h.01"/></symbol>
+    <symbol id="c-window" viewBox="0 0 24 24"><rect x="3.4" y="3.4" width="17.2" height="17.2" rx="1.6"/><path d="M12 3.4v17.2M3.4 12h17.2"/></symbol>
+    <symbol id="c-bath" viewBox="0 0 24 24"><path d="M3.2 12.4h17.6v3.1a4 4 0 0 1-4 4H7.2a4 4 0 0 1-4-4z"/><path d="M6.8 12.4V6.1a2.4 2.4 0 0 1 4.8 0M5.5 19.5 4.6 21.5M18.5 19.5l.9 2"/></symbol>
+    <symbol id="c-hammer" viewBox="0 0 24 24"><path d="M14.6 3.4 20.5 9.3 18 11.8 12.1 5.9z"/><path d="M12.6 6.9 4.8 14.7a2 2 0 0 0 0 2.9l1.1 1.1a2 2 0 0 0 2.9 0l7.8-7.8"/></symbol>
+    <symbol id="c-lamp" viewBox="0 0 24 24"><path d="M12 2.8a6.2 6.2 0 0 0-3.6 11.3v2.3h7.2v-2.3A6.2 6.2 0 0 0 12 2.8z"/><path d="M9.6 18.9h4.8M10.5 21.4h3"/></symbol>
+    <symbol id="c-ac" viewBox="0 0 24 24"><rect x="2.8" y="4.4" width="18.4" height="7.4" rx="1.8"/><path d="M6.2 8.1h11.6M7 15.2c0 1.6 1.4 1.6 1.4 3.2M12 15.2c0 1.6 1.4 1.6 1.4 3.2M17 15.2c0 1.6 1.4 1.6 1.4 3.2"/></symbol>
+    <symbol id="c-glass" viewBox="0 0 24 24"><rect x="4.2" y="2.8" width="15.6" height="18.4" rx="2"/><path d="M8.4 6.6 15.6 13.8M8.4 12.4l4 4"/></symbol>
+    <symbol id="c-truck" viewBox="0 0 24 24"><path d="M2.8 6.4h11.4v9.8H2.8z"/><path d="M14.2 9.6h3.5l3.5 3.7v2.9h-7z"/><circle cx="7" cy="18.4" r="1.9"/><circle cx="17.4" cy="18.4" r="1.9"/></symbol>
+    <symbol id="c-cement" viewBox="0 0 24 24"><path d="M7.4 3.4h9.2l2.2 5.1v10.7a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2V8.5z"/><path d="M5.2 8.5h13.6M10.4 3.4v5.1"/></symbol>
+    <symbol id="c-key" viewBox="0 0 24 24"><circle cx="7.8" cy="15.8" r="3.9"/><path d="M10.6 13 20.4 3.2M17.2 6.4l2.4 2.4M14.6 9l2.4 2.4"/></symbol>
+    <symbol id="c-tools" viewBox="0 0 24 24"><path d="M14.2 6.6a3.9 3.9 0 0 0 5.1 5.1l-7.4 7.4a2.4 2.4 0 0 1-3.4-3.4z"/><path d="M6.8 3.4 3.4 6.8l3.1 3.1 3.4-3.4z"/></symbol>
+    <symbol id="c-money" viewBox="0 0 24 24"><rect x="2.8" y="5.6" width="18.4" height="12.8" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6.4 9.4h.01M17.6 14.6h.01"/></symbol>
+
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6.5 9V3.5h11V9"/><path d="M6.5 17.5h-2a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4.5 9.5h15a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-2"/><rect x="6.5" y="14" width="11" height="6.5" rx="1"/></symbol>
+    <symbol id="i-pie" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 1 0 8.8 8.8H12z"/><path d="M15.6 2.6a8 8 0 0 1 5.8 5.8H15.6z"/></symbol>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3.6 10.6 12 3.8l8.4 6.8"/><path d="M5.6 12.2V20h12.8v-7.8"/><path d="M9 20v-4.2M12 20v-6.4M15 20v-2.6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 7.5h13M13.5 4 17 7.5 13.5 11"/><path d="M20 16.5H7M10.5 13 7 16.5 10.5 20"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.5h9A1.5 1.5 0 0 1 21 9v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2"/><circle cx="8.6" cy="9.4" r="1.7"/><path d="M3.6 17.2 9 12.4l3.4 3 2.6-2.2 5.2 4.6"/></symbol>
+    <symbol id="i-company" viewBox="0 0 24 24"><path d="M3.5 20.5h17"/><path d="M5.5 20.5V5.4A1.4 1.4 0 0 1 6.9 4h6.2a1.4 1.4 0 0 1 1.4 1.4v15.1"/><path d="M14.5 9.5h3.6a1.4 1.4 0 0 1 1.4 1.4v9.6"/><path d="M8.5 8h3M8.5 11.5h3M8.5 15h3"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.6"/><path d="M3 20.2a6.5 6.5 0 0 1 13 0"/><path d="M16.5 5.1a3.6 3.6 0 0 1 0 6.9M18 14.6a6.5 6.5 0 0 1 3 5.6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ======================= الترويسة ======================= -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <h1 class="visually-hidden">شطبلي — إدارة مصروفات التشطيب</h1>
+
+    <!-- مبدّل المشروع: سياق التطبيق كله، فمكانه الترويسة وليس تبويباً
+         خامساً في شريط سفلي ضيق أصلاً -->
+    <button type="button" class="brand" id="projectChip" aria-label="المشروع الحالي — اضغط لإدارة المشاريع">
+      <img src="./icons/icon-96.png" alt="" class="brand-mark" id="brandMark" width="34" height="34">
+      <span class="brand-text">
+        <b id="projectChipName">شطبلي</b>
+        <em id="projectChipMeta">مصروفات التشطيب تحت السيطرة</em>
+      </span>
+      <svg class="ic ic-sm chip-caret" aria-hidden="true"><use href="#i-swap" xlink:href="#i-swap"></use></svg>
+    </button>
+    <button type="button" id="themeToggle" class="icon-btn" aria-label="تبديل المظهر (فاتح / داكن)" title="تبديل المظهر">
+      <svg class="ic" aria-hidden="true"><use href="#i-moon" xlink:href="#i-moon"></use></svg>
+    </button>
+  </div>
+</header>
+
+<!-- شريط تنبيه وجود تحديث للتطبيق -->
+<div id="updateBanner" class="update-banner" hidden role="status">
+  <span>في نسخة أحدث من التطبيق جاهزة.</span>
+  <button type="button" id="btnReload" class="btn btn-ghost btn-sm">تحديث الآن</button>
+</div>
+
+<main id="main" class="app">
+
+  <!-- ======================= رأس المستند المطبوع =======================
+       مخفي تماماً على الشاشة، ويظهر في الطباعة فقط. بيتعبّى من
+       app.js قبل كل استدعاء لـ window.print() حسب نوع المستند. -->
+  <div class="print-head" id="printHead" aria-hidden="true">
+    <div class="print-brand">
+      <img id="printLogo" alt="" hidden>
+      <div>
+        <b id="printCompany">شطبلي</b>
+        <em id="printCompanyMeta"></em>
+      </div>
+    </div>
+    <h2 id="printTitle">تقرير مصروفات</h2>
+    <p class="print-project" id="printProject"></p>
+    <p class="print-meta" id="printProjectMeta"></p>
+    <p class="print-meta" id="printScope"></p>
+    <p class="print-meta" id="printScopeTotal"></p>
+    <div class="print-figs">
+      <span><em>إجمالي الدفعات</em><b id="printInflows">٠</b></span>
+      <span><em>إجمالي المصروفات</em><b id="printExpenses">٠</b></span>
+      <span><em id="printBalanceLabel">المتبقي</em><b id="printBalance">٠</b></span>
+    </div>
+    <p class="print-note" id="printNote" hidden></p>
+    <p class="print-meta" id="printDate"></p>
+  </div>
+
+  <!-- جسم المستند المطبوع: جداول تُبنى لحظة الطباعة من app.js،
+       ويُفرَّغ بعدها حتى لا يظل السجل كاملاً في الصفحة -->
+  <div class="print-doc" id="printDoc" aria-hidden="true"></div>
+
+  <!-- ============ المشاريع ============ -->
+  <section class="view" id="view-projects" aria-labelledby="ttl-projects" hidden>
+    <div class="view-head">
+      <h2 class="view-title" id="ttl-projects">المشاريع</h2>
+      <button type="button" class="btn btn-primary btn-sm" id="btnAddProject">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus" xlink:href="#i-plus"></use></svg>
+        مشروع جديد
+      </button>
+    </div>
+
+    <!-- إجمالي المحفظة: يظهر فقط مع أكثر من مشروع شغّال -->
+    <section class="card portfolio" id="portfolioCard" hidden aria-labelledby="ttl-portfolio">
+      <div class="card-head"><h3 id="ttl-portfolio">إجمالي المشاريع الشغّالة</h3></div>
+      <div class="portfolio-figs">
+        <span><em>الدفعات</em><b id="portfolioInflows">٠</b></span>
+        <span><em>المصروف</em><b id="portfolioExpenses">٠</b></span>
+        <span><em id="portfolioBalanceLabel">إجمالي المتبقي</em><b id="portfolioBalance">٠</b></span>
+      </div>
+      <p class="muted small">الأرقام دي تجميع حسابي لمشاريع مستقلة، وبتفترض إن كلها بنفس العملة.</p>
+    </section>
+
+    <ul class="plist" id="projectList"></ul>
+
+    <div class="empty-state" id="emptyProjects" hidden>
+      <svg class="ic empty-ic" aria-hidden="true"><use href="#i-folder" xlink:href="#i-folder"></use></svg>
+      <b>مفيش مشاريع شغّالة</b>
+      <p class="muted small">كل مشروع تشطيب له ميزانيته ومصروفاته وسجله المستقل. ابدأ بإضافة أول مشروع.</p>
+      <button type="button" class="btn btn-primary" id="btnAddProjectEmpty">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus" xlink:href="#i-plus"></use></svg>
+        إضافة مشروع
+      </button>
+    </div>
+
+    <section class="card" id="archiveSection" aria-labelledby="ttl-archive" hidden>
+      <div class="card-head">
+        <h3 id="ttl-archive"><svg class="ic ic-sm head-ic" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg> الأرشيف</h3>
+        <span class="pill" id="archiveCount"></span>
+      </div>
+      <p class="muted small">المشاريع المصفّاة للقراءة والطباعة فقط. لإعادة التسجيل فيها استخدم زر إعادة الفتح.</p>
+      <ul class="plist plist-flush" id="archiveList"></ul>
+    </section>
+  </section>
+
+  <!-- ============ لوحة التحكم ============ -->
+  <section class="view" id="view-dashboard" aria-labelledby="ttl-dashboard">
+    <div class="view-head">
+      <h2 class="view-title" id="ttl-dashboard">لوحة التحكم</h2>
+      <button type="button" class="version-chip" id="versionChip" title="أرقام النسخة — اضغط لتحديث قسري">
+        <span id="versionText">…</span>
+      </button>
+    </div>
+
+    <!-- ينبثق تلقائياً لو كان هناك سبب يمنع التثبيت، دون أن يطلب من
+         المستخدم تشغيل أي فحص يدوي -->
+    <div class="alert-banner" id="installBlocker" hidden role="alert">
+      <svg class="ic" aria-hidden="true"><use href="#i-alert" xlink:href="#i-alert"></use></svg>
+      <div class="alert-body">
+        <b id="blockerTitle"></b>
+        <em id="blockerDetail"></em>
+      </div>
+      <button type="button" class="icon-btn" id="blockerClose" aria-label="إخفاء التنبيه">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="lock-banner" hidden role="status">
+      <svg class="ic ic-sm" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg>
+      <span class="lock-banner-text"></span>
+      <button type="button" class="link-btn" data-goto="projects">المشاريع</button>
+    </div>
+
+    <div class="project-strip">
+      <b id="dashProjectName">—</b>
+      <em id="dashProjectMeta"></em>
+    </div>
+
+    <div class="stats">
+      <article class="stat stat-in">
+        <span class="stat-label">إجمالي دفعات الميزانية</span>
+        <strong class="stat-value" id="statInflows">٠</strong>
+        <span class="stat-meta" id="statInflowsMeta">لا توجد دفعات بعد</span>
+      </article>
+      <article class="stat stat-out">
+        <span class="stat-label">إجمالي المصروفات</span>
+        <strong class="stat-value" id="statExpenses">٠</strong>
+        <span class="stat-meta" id="statExpensesMeta">لا توجد مصروفات بعد</span>
+      </article>
+      <article class="stat stat-balance" id="balanceCard">
+        <span class="stat-label" id="balanceLabel">المتبقي من الميزانية</span>
+        <strong class="stat-value" id="statBalance">٠</strong>
+        <span class="stat-meta" id="statBalanceMeta">سجّل أول دفعة عشان تبدأ</span>
+      </article>
+    </div>
+
+    <section class="card progress-card" aria-labelledby="ttl-progress">
+      <div class="card-head">
+        <h3 id="ttl-progress">استهلاك الميزانية</h3>
+        <span class="pill" id="progressPct">٠٪</span>
+      </div>
+      <div class="progress" role="img" aria-labelledby="progressAria">
+        <div class="progress-fill" id="progressBar" style="width:0%"></div>
+      </div>
+      <p class="muted small" id="progressAria">لم يتم صرف أي مبلغ من الميزانية حتى الآن.</p>
+    </section>
+
+    <!-- شريط أدوات التقرير: الفلتر الزمني يخص التحليل فقط،
+         أما البطاقات العلوية فتبقى تراكمية لأن الميزانية ليست شهرية -->
+    <div class="report-bar">
+      <label class="report-period">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-calendar" xlink:href="#i-calendar"></use></svg>
+        <select id="periodSelect" class="input" aria-label="فترة التقرير">
+          <option value="all">كل الفترات</option>
+        </select>
+      </label>
+      <div class="report-tools">
+        <button type="button" class="icon-btn" id="btnShareReport" aria-label="مشاركة ملخص التقرير" title="مشاركة الملخص">
+          <svg class="ic" aria-hidden="true"><use href="#i-share" xlink:href="#i-share"></use></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btnPrintReport" aria-label="طباعة أو حفظ PDF" title="طباعة">
+          <svg class="ic" aria-hidden="true"><use href="#i-print" xlink:href="#i-print"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <p class="report-scope" id="reportScope"></p>
+
+    <section class="card" aria-labelledby="ttl-cats">
+      <div class="card-head">
+        <h3 id="ttl-cats"><svg class="ic ic-sm head-ic" aria-hidden="true"><use href="#i-pie" xlink:href="#i-pie"></use></svg> توزيع المصروف على البنود</h3>
+        <button type="button" class="link-btn" data-goto="settings">إدارة البنود</button>
+      </div>
+
+      <div class="stack-bar" id="stackBar" role="img" aria-labelledby="stackBarDesc"></div>
+      <p class="visually-hidden" id="stackBarDesc">توزيع نسبي للمصروف على البنود</p>
+
+      <ul class="legend" id="categoryLegend"></ul>
+      <p class="empty" id="emptyCategories" hidden>لسه مفيش مصروفات في الفترة دي. ابدأ بتسجيل أول مصروف من زر «＋».</p>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-split">
+      <div class="card-head"><h3 id="ttl-split">خامات مقابل مصنعية</h3></div>
+      <div class="duo" id="duoBar"></div>
+      <div class="split">
+        <div class="split-item">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg>
+          <span>خامات ومواد</span>
+          <strong id="statMaterials">٠</strong>
+        </div>
+        <div class="split-item">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-labor" xlink:href="#i-labor"></use></svg>
+          <span>مصنعية وأيدي عاملة</span>
+          <strong id="statLabor">٠</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-trend">
+      <div class="card-head">
+        <h3 id="ttl-trend"><svg class="ic ic-sm head-ic" aria-hidden="true"><use href="#i-chart" xlink:href="#i-chart"></use></svg> الصرف شهرياً</h3>
+        <span class="pill" id="trendAvg">—</span>
+      </div>
+      <div class="trend" id="trendChart"></div>
+      <p class="empty small" id="emptyTrend" hidden>محتاج مصروفات في أكتر من شهر عشان يظهر الاتجاه.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-payees">
+      <div class="card-head"><h3 id="ttl-payees"><svg class="ic ic-sm head-ic" aria-hidden="true"><use href="#i-users" xlink:href="#i-users"></use></svg> أكتر من صرفت لهم</h3></div>
+      <ul class="rank" id="payeeList"></ul>
+      <p class="empty small" id="emptyPayees" hidden>اكتب اسم المستلم أو الصنايعي في المصروف عشان يظهر هنا.</p>
+    </section>
+  </section>
+
+  <!-- ============ سجل المصروفات ============ -->
+  <section class="view" id="view-log" aria-labelledby="ttl-log" hidden>
+    <h2 class="view-title" id="ttl-log">سجل المصروفات</h2>
+
+    <div class="lock-banner" hidden role="status">
+      <svg class="ic ic-sm" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg>
+      <span class="lock-banner-text"></span>
+      <button type="button" class="link-btn" data-goto="projects">المشاريع</button>
+    </div>
+
+    <div class="filters card">
+      <div class="search-wrap">
+        <svg class="ic ic-sm search-ic" aria-hidden="true"><use href="#i-search" xlink:href="#i-search"></use></svg>
+        <input type="search" id="searchInput" class="input" placeholder="ابحث بالاسم أو الملاحظات أو المبلغ…" aria-label="بحث داخل سجل المصروفات" autocomplete="off">
+      </div>
+
+      <div class="filter-row">
+        <label class="field field-inline">
+          <span class="field-label">البند</span>
+          <select id="filterCategory" class="input" aria-label="تصفية حسب البند">
+            <option value="all">كل البنود</option>
+          </select>
+        </label>
+
+        <div class="segmented" role="group" aria-label="تصفية حسب نوع المصروف">
+          <button type="button" class="seg is-active" data-type-filter="all">الكل</button>
+          <button type="button" class="seg" data-type-filter="materials">خامات</button>
+          <button type="button" class="seg" data-type-filter="labor">مصنعية</button>
+        </div>
+      </div>
+
+      <!-- نطاق التاريخ: اختصارات جاهزة أولاً لأنها تغطي ٩٠٪ من الحالات،
+           والحقلان اليدويان تحتها لأي فترة أخرى -->
+      <div class="range-quick" role="group" aria-label="نطاق التاريخ">
+        <button type="button" class="seg is-active" data-range="all">كل الفترات</button>
+        <button type="button" class="seg" data-range="month">هذا الشهر</button>
+        <button type="button" class="seg" data-range="prev">الشهر الماضي</button>
+        <button type="button" class="seg" data-range="days30">آخر ٣٠ يوم</button>
+        <button type="button" class="seg" data-range="year">هذه السنة</button>
+      </div>
+
+      <div class="filter-row">
+        <label class="field field-inline">
+          <span class="field-label">من تاريخ</span>
+          <input type="date" id="filterFrom" class="input" aria-label="تصفية من تاريخ">
+        </label>
+        <label class="field field-inline">
+          <span class="field-label">إلى تاريخ</span>
+          <input type="date" id="filterTo" class="input" aria-label="تصفية إلى تاريخ">
+        </label>
+      </div>
+
+      <p class="range-label" id="rangeLabel" hidden></p>
+      <p class="error" id="rangeError" role="alert" hidden></p>
+
+      <div class="filter-summary">
+        <span id="logSummary">لا توجد نتائج</span>
+        <button type="button" id="filterClear" class="link-btn" hidden>مسح التصفية</button>
+      </div>
+
+      <!-- الطباعة والإرسال بيشتغلوا على الكشف المعروض حالياً بفلاتره،
+           مش على كل السجل — عشان تقدر تطبع كشف بند واحد أو شهر واحد -->
+      <div class="log-tools">
+        <button type="button" class="btn btn-outline btn-sm" id="btnPrintLog">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-print" xlink:href="#i-print"></use></svg>
+          طباعة الكشف
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnShareLog">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-share" xlink:href="#i-share"></use></svg>
+          إرسال الكشف
+        </button>
+      </div>
+    </div>
+
+    <ul class="list" id="expenseList" aria-live="polite"></ul>
+    <p class="empty" id="emptyLog" hidden>مفيش مصروفات مطابقة. جرّب تغيّر البحث أو التصفية.</p>
+  </section>
+
+  <!-- ============ الدفعات الواردة ============ -->
+  <section class="view" id="view-inflows" aria-labelledby="ttl-inflows" hidden>
+    <h2 class="view-title" id="ttl-inflows">دفعات الميزانية</h2>
+
+    <div class="lock-banner" hidden role="status">
+      <svg class="ic ic-sm" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg>
+      <span class="lock-banner-text"></span>
+      <button type="button" class="link-btn" data-goto="projects">المشاريع</button>
+    </div>
+
+    <div class="card inflow-head">
+      <div>
+        <span class="stat-label">إجمالي ما تم توفيره</span>
+        <strong class="stat-value" id="inflowTotal">٠</strong>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnAddInflow">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus" xlink:href="#i-plus"></use></svg>
+        دفعة جديدة
+      </button>
+    </div>
+
+    <ul class="list" id="inflowList" aria-live="polite"></ul>
+    <p class="empty" id="emptyInflows" hidden>لسه مسجّلتش أي دفعة. أضف أول دفعة عشان يظهر المتبقي في لوحة التحكم.</p>
+  </section>
+
+  <!-- ============ الإعدادات ============ -->
+  <section class="view" id="view-settings" aria-labelledby="ttl-settings" hidden>
+    <h2 class="view-title" id="ttl-settings">الإعدادات</h2>
+
+    <section class="card install-card" id="installCard" aria-labelledby="ttl-install">
+      <div class="card-head"><h3 id="ttl-install">تثبيت التطبيق</h3></div>
+      <p class="muted small" id="installState">التثبيت يفتح التطبيق بشاشة كاملة ويخليه متاح من قائمة تطبيقاتك بدون متصفح.</p>
+
+      <button type="button" class="btn btn-primary btn-block" id="btnInstall" hidden>
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download" xlink:href="#i-download"></use></svg>
+        تثبيت التطبيق
+      </button>
+
+      <!-- iOS ما بيدعمش beforeinstallprompt، فمفيش زر تثبيت خالص.
+           الحل الوحيد المتاح: نشرح للمستخدم خطوات «إضافة إلى الشاشة الرئيسية». -->
+      <div class="ios-guide" id="iosGuide" hidden>
+        <b>التثبيت على آيفون</b>
+        <ol class="ios-steps">
+          <li>افتح التطبيق من متصفح <b>Safari</b> تحديداً (كروم على الآيفون مش هيعرف يثبّته).</li>
+          <li>اضغط زر <b>المشاركة</b> <span class="ios-glyph" aria-hidden="true">􀈂</span> في شريط سفاري السفلي.</li>
+          <li>انزل بالقائمة واختار <b>إضافة إلى الشاشة الرئيسية</b> (Add to Home Screen).</li>
+          <li>اضغط <b>إضافة</b>، وبعدها افتح التطبيق من الأيقونة الجديدة — مش من سفاري.</li>
+        </ol>
+        <p class="warn-inline" id="iosStorageWarn">
+          مهم جداً على الآيفون: البيانات اللي بتسجّلها داخل سفاري <b>منفصلة</b> عن اللي جوّه أيقونة
+          الشاشة الرئيسية، وسفاري بيمسح بيانات المواقع لو عدّى ٧ أيام من غير ما تفتح الموقع.
+          سجّل بياناتك من الأيقونة فقط، ولو سجّلت حاجة في سفاري خُدلها نسخة احتياطية واستوردها جوّه التطبيق.
+        </p>
+      </div>
+
+      <button type="button" class="btn btn-outline btn-block" id="btnDiagnose">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"></use></svg>
+        افحص جاهزية التثبيت
+      </button>
+
+      <ul class="diag" id="diagList" hidden aria-live="polite"></ul>
+      <button type="button" class="btn btn-ghost btn-block" id="btnCopyDiag" hidden>
+        نسخ نتيجة الفحص
+      </button>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-company">
+      <div class="card-head"><h3 id="ttl-company"><svg class="ic ic-sm head-ic" aria-hidden="true"><use href="#i-company" xlink:href="#i-company"></use></svg> هوية الشركة في التقارير</h3></div>
+      <p class="muted small">الاسم والشعار بيظهروا في رأس أي تقرير أو كشف حساب تطبعه أو تحوّله PDF.</p>
+
+      <label class="field">
+        <span class="field-label">اسم الشركة أو المكتب</span>
+        <input type="text" id="companyName" class="input" maxlength="60" placeholder="مثال: مؤسسة البناء للمقاولات" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="field-label">تليفون أو بيانات تواصل (اختياري)</span>
+        <input type="text" id="companyPhone" class="input" maxlength="40" placeholder="01x xxxx xxxx" autocomplete="off" inputmode="tel">
+      </label>
+
+      <div class="field">
+        <span class="field-label">الشعار</span>
+        <div class="logo-row">
+          <div class="logo-preview" id="logoPreview"><span class="logo-empty">لا يوجد شعار</span></div>
+          <div class="logo-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="btnPickLogo">
+              <svg class="ic ic-sm" aria-hidden="true"><use href="#i-image" xlink:href="#i-image"></use></svg>
+              اختيار صورة
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnRemoveLogo" hidden>حذف الشعار</button>
+          </div>
+        </div>
+        <p class="muted small">الصورة بتتصغّر تلقائياً قبل الحفظ عشان ما تستهلكش مساحة التخزين المحدودة.</p>
+        <input type="file" id="fileLogo" accept="image/png,image/jpeg,image/webp" hidden>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-projman">
+      <div class="card-head">
+        <h3 id="ttl-projman"><svg class="ic ic-sm head-ic" aria-hidden="true"><use href="#i-folder" xlink:href="#i-folder"></use></svg> المشاريع</h3>
+        <button type="button" class="btn btn-outline btn-sm" data-goto="projects">فتح الشاشة</button>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="startOnProjects">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-text">
+          <b>ابدأ دايماً بشاشة المشاريع</b>
+          <em>افتراضياً بتظهر لو عندك أكتر من مشروع شغّال. فعّل الخيار ده لو عايزها كل مرة.</em>
+        </span>
+      </label>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-catman">
+      <div class="card-head">
+        <h3 id="ttl-catman">بنود التشطيب</h3>
+        <button type="button" class="btn btn-primary btn-sm" id="btnAddCategory">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-plus" xlink:href="#i-plus"></use></svg>
+          بند جديد
+        </button>
+      </div>
+      <ul class="list list-flush" id="categoryList"></ul>
+      <p class="muted small">البند المرتبط بمصروفات لا يمكن حذفه — تقدر تؤرشفه بدل الحذف فيختفي من قوائم الإدخال وتفضل بياناته سليمة.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-data">
+      <div class="card-head"><h3 id="ttl-data">النسخ الاحتياطي والبيانات</h3></div>
+
+      <div class="backup-state" id="backupState">
+        <svg class="ic ic-sm" aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"></use></svg>
+        <span id="lastBackup">لم يتم أخذ نسخة احتياطية بعد.</span>
+      </div>
+
+      <label class="switch" id="encryptRow">
+        <input type="checkbox" id="encryptBackup">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-text">
+          <b>تشفير النسخة الاحتياطية</b>
+          <em>الملف بيتبعت على واتساب أو Drive مكشوفًا. التشفير يقفله بكلمة سر — لكن نسيان الكلمة يعني ضياع الملف نهائيًا، مفيش استرجاع.</em>
+        </span>
+      </label>
+
+      <div class="btn-grid">
+        <button type="button" class="btn btn-primary btn-wide" id="btnShareBackup" hidden>
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-share" xlink:href="#i-share"></use></svg>
+          إرسال نسخة احتياطية
+        </button>
+        <button type="button" class="btn btn-outline" id="btnExportJson">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download" xlink:href="#i-download"></use></svg>
+          تنزيل نسخة (JSON)
+        </button>
+        <button type="button" class="btn btn-outline" id="btnImportJson">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-upload" xlink:href="#i-upload"></use></svg>
+          استعادة من ملف JSON
+        </button>
+        <button type="button" class="btn btn-outline" id="btnExportCsv">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-list" xlink:href="#i-list"></use></svg>
+          تصدير المصروفات (CSV)
+        </button>
+        <button type="button" class="btn btn-outline" id="btnExportCsvIn">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-wallet" xlink:href="#i-wallet"></use></svg>
+          تصدير الدفعات (CSV)
+        </button>
+        <button type="button" class="btn btn-outline" id="btnExportCsvAll">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-folder" xlink:href="#i-folder"></use></svg>
+          تصدير كل المشاريع (CSV)
+        </button>
+        <button type="button" class="btn btn-outline" id="btnRestoreAuto">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-undo" xlink:href="#i-undo"></use></svg>
+          استرجاع آخر لقطة تلقائية
+        </button>
+        <button type="button" class="btn btn-outline" id="btnForceUpdate">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-refresh" xlink:href="#i-refresh"></use></svg>
+          تحديث قسري للتطبيق
+        </button>
+        <button type="button" class="btn btn-danger-outline" id="btnWipe">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-trash" xlink:href="#i-trash"></use></svg>
+          مسح كل البيانات
+        </button>
+      </div>
+      <!-- على iOS منتقي الملفات بيطفّي أي ملف مش مطابق للـ MIME بالحرف،
+           وملفات .json ساعات بتتخزّن كـ text/plain أو octet-stream من واتساب.
+           فبنوسّع القائمة عشان الملف ما يبقاش رمادي مش قابل للاختيار. -->
+      <input type="file" id="fileImport"
+             accept=".json,.txt,application/json,text/json,text/plain,application/octet-stream" hidden>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-prefs">
+      <div class="card-head"><h3 id="ttl-prefs">التفضيلات</h3></div>
+
+      <label class="field">
+        <span class="field-label">المظهر</span>
+        <select id="themeSelect" class="input">
+          <option value="auto">حسب إعدادات الجهاز</option>
+          <option value="dark">داكن</option>
+          <option value="light">فاتح</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">رمز العملة</span>
+        <input type="text" id="currencyInput" class="input" maxlength="8" placeholder="ج.م">
+      </label>
+
+      <p class="muted small">اسم المشروع بقى جزءاً من بطاقة المشروع نفسه، وتقدر تعدّله من شاشة المشاريع.</p>
+    </section>
+
+    <section class="card" aria-labelledby="ttl-about">
+      <div class="card-head"><h3 id="ttl-about">عن التطبيق</h3></div>
+      <p class="muted small">
+        شطبلي بيشتغل ١٠٠٪ أوفلاين وبياناته محفوظة على جهازك فقط، مش على أي سيرفر.
+        عشان كده النسخة الاحتياطية مسؤوليتك: لو مسحت بيانات المتصفح أو التطبيق، البيانات بتروح.
+        خُد نسخة JSON كل أسبوع على الأقل.
+      </p>
+      <p class="muted small" id="storageInfo">جاري حساب حجم البيانات…</p>
+      <p class="alert-inline" id="storageWarn" hidden></p>
+    </section>
+  </section>
+</main>
+
+<!-- ======================= زر الإضافة السريع ======================= -->
+<button type="button" class="fab" id="fabAdd" aria-label="تسجيل مصروف جديد">
+  <svg class="ic" aria-hidden="true"><use href="#i-plus" xlink:href="#i-plus"></use></svg>
+</button>
+
+<!-- ======================= شريط التنقل السفلي ======================= -->
+<nav class="tabbar" aria-label="التنقل الرئيسي">
+  <button type="button" class="tab is-active" data-goto="dashboard" aria-current="page">
+    <svg class="ic" aria-hidden="true"><use href="#i-home" xlink:href="#i-home"></use></svg><span>الرئيسية</span>
+  </button>
+  <button type="button" class="tab" data-goto="log">
+    <svg class="ic" aria-hidden="true"><use href="#i-list" xlink:href="#i-list"></use></svg><span>السجل</span>
+  </button>
+  <div class="tab-spacer" aria-hidden="true"></div>
+  <button type="button" class="tab" data-goto="inflows">
+    <svg class="ic" aria-hidden="true"><use href="#i-wallet" xlink:href="#i-wallet"></use></svg><span>الدفعات</span>
+  </button>
+  <button type="button" class="tab" data-goto="settings">
+    <svg class="ic" aria-hidden="true"><use href="#i-settings" xlink:href="#i-settings"></use></svg><span>الإعدادات</span>
+  </button>
+</nav>
+
+<!-- ======================= نافذة المصروف ======================= -->
+<div class="modal" id="modalExpense" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="expenseModalTitle">تسجيل مصروف</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق النافذة">
+        <svg class="ic" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <form id="expenseForm" class="sheet-body" novalidate>
+      <input type="hidden" id="expenseId">
+
+      <label class="field">
+        <span class="field-label">المبلغ <b class="req">*</b></span>
+        <div class="amount-wrap">
+          <input type="text" id="expenseAmount" class="input input-amount" inputmode="decimal" data-autofocus
+                 placeholder="0.00" autocomplete="off" required aria-describedby="errAmount">
+          <span class="amount-cur" id="curHintExpense">ج.م</span>
+        </div>
+        <span class="error" id="errAmount" role="alert" hidden></span>
+      </label>
+
+      <fieldset class="field">
+        <legend class="field-label">البند <b class="req">*</b></legend>
+        <div class="pick-grid" id="expenseCategoryPicker" role="radiogroup" aria-label="اختر البند" aria-describedby="errCategory"></div>
+        <input type="hidden" id="expenseCategory">
+        <span class="error" id="errCategory" role="alert" hidden></span>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field-label">نوع المصروف</legend>
+        <div class="segmented segmented-lg" role="radiogroup" aria-label="نوع المصروف">
+          <button type="button" class="seg is-active" data-type-pick="materials" role="radio" aria-checked="true">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg> خامات ومواد
+          </button>
+          <button type="button" class="seg" data-type-pick="labor" role="radio" aria-checked="false">
+            <svg class="ic ic-sm" aria-hidden="true"><use href="#i-labor" xlink:href="#i-labor"></use></svg> مصنعية وأيدي عاملة
+          </button>
+        </div>
+        <input type="hidden" id="expenseType" value="materials">
+      </fieldset>
+
+      <label class="field">
+        <span class="field-label">المستلم / الصنايعي / المحل</span>
+        <input type="text" id="expensePayee" class="input" maxlength="80" placeholder="مثال: معلم سيد السباك" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="field-label">التاريخ <b class="req">*</b></span>
+        <input type="date" id="expenseDate" class="input" required aria-describedby="errDate">
+        <span class="error" id="errDate" role="alert" hidden></span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">ملاحظات</span>
+        <textarea id="expenseNotes" class="input" rows="3" maxlength="500" placeholder="المقاسات، الضمان، باقي من الحساب…"></textarea>
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"></use></svg>
+          <span id="expenseSubmitLabel">حفظ المصروف</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= نافذة الدفعة ======================= -->
+<div class="modal" id="modalInflow" role="dialog" aria-modal="true" aria-labelledby="inflowModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="inflowModalTitle">تسجيل دفعة</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق النافذة">
+        <svg class="ic" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <form id="inflowForm" class="sheet-body" novalidate>
+      <input type="hidden" id="inflowId">
+
+      <label class="field">
+        <span class="field-label">المبلغ <b class="req">*</b></span>
+        <div class="amount-wrap">
+          <input type="text" id="inflowAmount" class="input input-amount" inputmode="decimal" data-autofocus
+                 placeholder="0.00" autocomplete="off" required aria-describedby="errInflowAmount">
+          <span class="amount-cur" id="curHintInflow">ج.م</span>
+        </div>
+        <span class="error" id="errInflowAmount" role="alert" hidden></span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">تاريخ الاستلام <b class="req">*</b></span>
+        <input type="date" id="inflowDate" class="input" required aria-describedby="errInflowDate">
+        <span class="error" id="errInflowDate" role="alert" hidden></span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">المصدر</span>
+        <input type="text" id="inflowSource" class="input" maxlength="80" placeholder="مثال: مدخرات / تصفية شهادة / سلفة" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="field-label">ملاحظات</span>
+        <textarea id="inflowNotes" class="input" rows="2" maxlength="300" placeholder="تفاصيل إضافية"></textarea>
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"></use></svg>
+          <span id="inflowSubmitLabel">حفظ الدفعة</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= نافذة البند ======================= -->
+<div class="modal" id="modalCategory" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet sheet-compact">
+    <div class="sheet-head">
+      <h2 id="categoryModalTitle">بند جديد</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق النافذة">
+        <svg class="ic" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <form id="categoryForm" class="sheet-body" novalidate>
+      <input type="hidden" id="categoryId">
+
+      <label class="field">
+        <span class="field-label">اسم البند <b class="req">*</b></span>
+        <input type="text" id="categoryName" class="input" maxlength="40" data-autofocus placeholder="مثال: ألوميتال" autocomplete="off" required aria-describedby="errCategoryName">
+        <span class="error" id="errCategoryName" role="alert" hidden></span>
+      </label>
+
+      <fieldset class="field">
+        <legend class="field-label">أيقونة البند</legend>
+        <div class="icon-picker" id="iconPicker" role="radiogroup" aria-label="أيقونة البند"></div>
+        <input type="hidden" id="categoryIcon" value="c-tools">
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field-label">لون التمييز</legend>
+        <div class="swatches" id="colorSwatches" role="radiogroup" aria-label="لون البند"></div>
+        <input type="hidden" id="categoryColor" value="#17A673">
+      </fieldset>
+
+      <div class="field">
+        <span class="field-label">المعاينة</span>
+        <div class="cat-preview" id="catPreview"></div>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"></use></svg>
+          حفظ البند
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= نافذة المشروع ======================= -->
+<div class="modal" id="modalProject" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="projectModalTitle">مشروع جديد</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق النافذة">
+        <svg class="ic" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <form id="projectForm" class="sheet-body" novalidate>
+      <input type="hidden" id="projectId">
+
+      <label class="field">
+        <span class="field-label">اسم المشروع <b class="req">*</b></span>
+        <input type="text" id="projectName" class="input" maxlength="60" data-autofocus placeholder="مثال: شقة العاشر من رمضان" autocomplete="off" required aria-describedby="errProjectName">
+        <span class="error" id="errProjectName" role="alert" hidden></span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">العميل / المالك</span>
+        <input type="text" id="projectClient" class="input" maxlength="60" placeholder="مثال: أ. محمد عبد الله" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="field-label">الموقع</span>
+        <input type="text" id="projectLocation" class="input" maxlength="80" placeholder="مثال: التجمع الخامس — عمارة ١٢" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="field-label">تاريخ بدء التشطيب</span>
+        <input type="date" id="projectStart" class="input">
+      </label>
+
+      <fieldset class="field">
+        <legend class="field-label">لون تمييز المشروع</legend>
+        <div class="swatches" id="projectColorSwatches" role="radiogroup" aria-label="لون المشروع"></div>
+        <input type="hidden" id="projectColor" value="#17A673">
+      </fieldset>
+
+      <label class="field">
+        <span class="field-label">ملاحظات</span>
+        <textarea id="projectNotes" class="input" rows="2" maxlength="300" placeholder="رقم العقد، مدة التنفيذ، أي تفاصيل"></textarea>
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-check" xlink:href="#i-check"></use></svg>
+          حفظ المشروع
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= نافذة تصفية الحساب ======================= -->
+<div class="modal" id="modalClose" role="dialog" aria-modal="true" aria-labelledby="closeModalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <h2 id="closeModalTitle">تصفية الحساب وأرشفة المشروع</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق النافذة">
+        <svg class="ic" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <form id="closeForm" class="sheet-body" novalidate>
+      <p class="muted small">قفل الحساب النهائي لمشروع <b id="closeProjectName"></b>. بعد التصفية بيتحوّل للأرشيف
+        وميبقاش ينفع تسجّل فيه مصروفات أو دفعات جديدة إلا لو فتحته تاني.</p>
+
+      <div class="close-figs">
+        <span><em>إجمالي الدفعات</em><b id="closeInflows">٠</b></span>
+        <span><em>إجمالي المصروفات</em><b id="closeExpenses">٠</b></span>
+        <span><em id="closeBalanceLabel">المتبقي</em><b id="closeBalance">٠</b></span>
+      </div>
+
+      <div class="alert-banner alert-inline-banner" id="closeWarn" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#i-alert" xlink:href="#i-alert"></use></svg>
+        <div class="alert-body"><em id="closeWarnText"></em></div>
+      </div>
+
+      <label class="field">
+        <span class="field-label">ملاحظة التصفية</span>
+        <textarea id="closeNote" class="input" rows="3" maxlength="300" placeholder="مثال: تم التسليم واستلام باقي المستحقات بتاريخ…"></textarea>
+        <span class="field-hint muted small">الملاحظة دي بتظهر في رأس أي تقرير تطبعه للمشروع بعد التصفية.</span>
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-box" xlink:href="#i-box"></use></svg>
+          تصفية وأرشفة
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= نافذة كلمة السر ======================= -->
+<!-- ====== تسليم الملفات (نسخة احتياطية / CSV) ======
+     سفاري على iOS بيتجاهل خاصية download في وسم <a>، فالتنزيل المباشر
+     إما بيفتح الملف كنص في تبويب أو ما بيحصلش حاجة. وكمان navigator.share
+     لازم يتنادى من ضغطة مستخدم جديدة (بعد نافذة كلمة السر الضغطة بتبقى
+     «اتحرقت»). عشان كده بنجهّز الملف الأول ثم نعرض الأزرار دي. -->
+<div class="modal" id="modalDeliver" role="dialog" aria-modal="true" aria-labelledby="deliverTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet sheet-compact">
+    <div class="sheet-head">
+      <h2 id="deliverTitle">حفظ الملف</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق النافذة">
+        <svg class="ic" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <div class="sheet-body">
+      <p class="muted small" id="deliverHint">الملف جاهز. اختار طريقة الحفظ.</p>
+      <p class="file-chip"><span id="deliverName"></span> <em id="deliverSize"></em></p>
+
+      <div class="btn-col">
+        <button type="button" class="btn btn-primary btn-block" id="btnDeliverShare">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-share" xlink:href="#i-share"></use></svg>
+          مشاركة / حفظ في الملفات
+        </button>
+        <button type="button" class="btn btn-outline btn-block" id="btnDeliverDownload">
+          <svg class="ic ic-sm" aria-hidden="true"><use href="#i-download" xlink:href="#i-download"></use></svg>
+          تنزيل الملف
+        </button>
+        <button type="button" class="btn btn-ghost btn-block" id="btnDeliverCopy">
+          نسخ محتوى الملف كنص
+        </button>
+      </div>
+
+      <p class="muted small" id="deliverIosTip" hidden>
+        على الآيفون: اضغط «مشاركة / حفظ في الملفات» ثم اختار <b>حفظ في الملفات</b> أو ابعته لنفسك
+        على واتساب/الإيميل. ده أضمن من التنزيل لأن سفاري مش بينزّل الملفات زي كروم.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modalPassword" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet sheet-compact">
+    <div class="sheet-head">
+      <h2 id="pwTitle">كلمة سر النسخة الاحتياطية</h2>
+      <button type="button" class="icon-btn" data-close aria-label="إغلاق النافذة">
+        <svg class="ic" aria-hidden="true"><use href="#i-close" xlink:href="#i-close"></use></svg>
+      </button>
+    </div>
+
+    <form id="pwForm" class="sheet-body" novalidate>
+      <p class="muted small" id="pwHint"></p>
+
+      <label class="field">
+        <span class="field-label">كلمة السر <b class="req">*</b></span>
+        <input type="password" id="pwInput" class="input" data-autofocus autocomplete="off" required aria-describedby="errPw">
+        <span class="error" id="errPw" role="alert" hidden></span>
+      </label>
+
+      <label class="field" id="pwConfirmField">
+        <span class="field-label">تأكيد كلمة السر <b class="req">*</b></span>
+        <input type="password" id="pwConfirm" class="input" autocomplete="off">
+      </label>
+
+      <div class="sheet-actions">
+        <button type="button" class="btn btn-ghost" data-close>إلغاء</button>
+        <button type="submit" class="btn btn-primary">متابعة</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ======================= نافذة التأكيد ======================= -->
+<div class="modal" id="modalConfirm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmMessage" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="sheet sheet-compact">
+    <div class="sheet-body">
+      <div class="confirm-icon"><svg class="ic" aria-hidden="true"><use href="#i-alert" xlink:href="#i-alert"></use></svg></div>
+      <h2 id="confirmTitle">تأكيد</h2>
+      <p id="confirmMessage" class="muted"></p>
+      <div class="sheet-actions sheet-actions-stack" id="confirmActions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= التنبيهات ======================= -->
+<div class="toast-host" id="toastHost" role="status" aria-live="polite"></div>
+
+<script src="./app.js" defer></script>
+</body>
+</html>
